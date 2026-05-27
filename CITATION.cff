@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use TOWER-CORE in your research, please cite it as follows."
+title: "TOWER-CORE: A Critical Framework for Structural Integrity Assessment, Dynamic Stability Monitoring, and Safety Governance in Vertical Tower Systems"
+authors:
+  - family-names: "Baladi"
+    given-names: "Samir"
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+version: 1.0.0
+doi: 10.5281/zenodo.20394041
+date-released: 2026-05-26
+url: "https://github.com/gitdeeper12/TOWER-CORE"
+license: MIT
+keywords:
+  - structural integrity
+  - dynamic stability
+  - fatigue assessment
+  - overturning stability
+  - natural frequency monitoring
+  - SSI-COV
+  - Palmgren-Miner
+  - tower safety

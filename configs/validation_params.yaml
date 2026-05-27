@@ -1,0 +1,56 @@
+# TOWER-CORE Validation Parameters
+# Series: TOWER-SAFETY-01
+
+validation:
+  scenarios:
+    - name: "V1_GuyedMast_Storm"
+      config: "guyed_mast.yaml"
+      wind_speed_mps: 35.0
+      duration_hours: 24
+      expected_tsii_accuracy: 0.028
+      expected_freq_detection: 0.951
+      
+    - name: "V2_LatticeTower_Fatigue"
+      config: "lattice_120m.yaml"
+      cycles: 10000000
+      stress_amplitude_MPa: 50.0
+      expected_tsii_accuracy: 0.032
+      expected_freq_detection: 0.948
+      
+    - name: "V3_Monopole_Progressive"
+      config: "monopole_60m.yaml"
+      wind_speed_mps: 25.0
+      duration_hours: 48
+      expected_tsii_accuracy: 0.025
+      expected_freq_detection: 0.963
+
+ssi_cov:
+  block_size: 1024
+  n_modes: 5
+  frequency_range_hz: [0.1, 10.0]
+  convergence_tolerance: 0.001
+
+rainflow:
+  astm_standard: "E1049-85"
+  resolution_ue: 1.0
+  min_cycle_amplitude_ue: 5.0
+
+palmgren_miner:
+  sn_curves: ["FAT90", "FAT100", "FAT125"]
+  damage_limit: 0.80
+  failure_threshold: 1.00
+
+davenport:
+  terrain_categories: ["A", "B", "C", "D"]
+  gust_response_factor_range: [1.6, 2.5]
+  pdelta_correction: true
+
+tsii:
+  weights:
+    stiffness_degradation: 0.40
+    overturning_stability: 0.35
+    fatigue_damage: 0.25
+  thresholds:
+    steady_state: 0.90
+    monitoring_phase_1: 0.75
+    mitigation_phase_2: 0.65

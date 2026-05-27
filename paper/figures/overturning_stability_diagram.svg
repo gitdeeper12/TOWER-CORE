@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0A0F1A"/>
+  <text x="400" y="40" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="20" font-weight="bold">Overturning Stability Diagram</text>
+  
+  <rect x="100" y="60" width="600" height="380" rx="8" fill="#1C2838" stroke="#34495E" stroke-width="1"/>
+  
+  <!-- Stability line -->
+  <line x1="120" y1="370" x2="680" y2="370" stroke="#7F8C8D" stroke-width="2"/>
+  <text x="700" y="375" fill="#7F8C8D" font-family="monospace" font-size="11">Wind Speed (m/s)</text>
+  
+  <line x1="120" y1="370" x2="120" y2="80" stroke="#7F8C8D" stroke-width="2"/>
+  <text x="60" y="220" fill="#7F8C8D" font-family="monospace" font-size="11" transform="rotate(-90, 60, 220)">F_stability</text>
+  
+  <!-- Minimum threshold -->
+  <line x1="120" y1="250" x2="680" y2="250" stroke="#C0392B" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="685" y="255" fill="#C0392B" font-family="monospace" font-size="11">F_stab_min = 1.50</text>
+  
+  <!-- Stability curve -->
+  <path d="M 120,330 Q 250,300 350,280 T 500,240 T 680,200" stroke="#27AE60" stroke-width="3" fill="none"/>
+  
+  <text x="500" y="230" fill="#27AE60" font-family="monospace" font-size="12">Stability Margin</text>
+  
+  <!-- Vertical line at design wind speed -->
+  <line x1="400" y1="370" x2="400" y2="260" stroke="#2874A6" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="400" y="385" text-anchor="middle" fill="#2874A6" font-family="monospace" font-size="11">Design Wind: 35 m/s</text>
+  
+  <circle cx="400" cy="260" r="6" fill="#27AE60"/>
+  <text x="400" y="250" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="11">F_stab = 1.85</text>
+  
+  <!-- Shaded safe region -->
+  <rect x="120" y="80" width="560" height="170" fill="rgba(39,174,96,0.1)"/>
+  <text x="680" y="100" fill="#27AE60" font-family="monospace" font-size="11">Safe Region</text>
+  
+  <rect x="120" y="250" width="560" height="120" fill="rgba(192,57,43,0.1)"/>
+  <text x="680" y="350" fill="#C0392B" font-family="monospace" font-size="11">Unsafe Region</text>
+  
+  <text x="400" y="470" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="12">TOWER-CORE · GSOAM · Davenport Gust Response + P-delta</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0A0F1A"/>
+  <text x="400" y="40" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="20" font-weight="bold">Natural Frequency Drift (SSI-COV)</text>
+  
+  <rect x="80" y="60" width="640" height="350" rx="8" fill="#1C2838" stroke="#34495E" stroke-width="1"/>
+  
+  <!-- Frequency axis -->
+  <line x1="120" y1="370" x2="680" y2="370" stroke="#7F8C8D" stroke-width="2"/>
+  <text x="700" y="375" fill="#7F8C8D" font-family="monospace" font-size="11">Time (hours)</text>
+  
+  <line x1="120" y1="370" x2="120" y2="80" stroke="#7F8C8D" stroke-width="2"/>
+  <text x="60" y="220" fill="#7F8C8D" font-family="monospace" font-size="11" transform="rotate(-90, 60, 220)">Frequency f₁ (Hz)</text>
+  
+  <!-- Initial frequency line -->
+  <line x1="120" y1="200" x2="680" y2="200" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <text x="685" y="205" fill="#27AE60" font-family="monospace" font-size="10">f₀ = 0.85 Hz</text>
+  
+  <!-- Warning line -->
+  <line x1="120" y1="150" x2="680" y2="150" stroke="#F5A623" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <text x="685" y="155" fill="#F5A623" font-family="monospace" font-size="10">Warning: 0.8075 Hz (5% shift)</text>
+  
+  <!-- Critical line -->
+  <line x1="120" y1="100" x2="680" y2="100" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="5,5"/>
+  <text x="685" y="105" fill="#C0392B" font-family="monospace" font-size="10">Critical: 0.765 Hz (10% shift)</text>
+  
+  <!-- Frequency drift curve -->
+  <path d="M 120,200 Q 250,195 350,185 T 550,160 T 680,145" stroke="#2874A6" stroke-width="3" fill="none"/>
+  
+  <!-- Markers -->
+  <circle cx="350" cy="185" r="5" fill="#2874A6"/>
+  <text x="350" y="175" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="10">t=12h</text>
+  
+  <circle cx="550" cy="160" r="5" fill="#2874A6"/>
+  <text x="550" y="150" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="10">t=24h</text>
+  
+  <circle cx="680" cy="145" r="5" fill="#E74C3C"/>
+  <text x="680" y="135" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="10">t=48h: 0.828 Hz (-2.6%)</text>
+  
+  <text x="400" y="440" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="12">TOWER-CORE · DFMM · SSI-COV Modal Identification (±0.1% resolution)</text>
+</svg>

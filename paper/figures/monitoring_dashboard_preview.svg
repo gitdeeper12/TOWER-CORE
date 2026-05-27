@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0A0F1A"/>
+  <text x="400" y="30" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="18" font-weight="bold">Monitoring Dashboard Preview</text>
+  
+  <!-- Dashboard frame -->
+  <rect x="80" y="50" width="640" height="400" rx="10" fill="#1C2838" stroke="#4A6D8C" stroke-width="2"/>
+  
+  <!-- Header -->
+  <rect x="80" y="50" width="640" height="40" rx="10" fill="#2C3E50"/>
+  <text x="400" y="75" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="14" font-weight="bold">TOWER-CORE · Real-Time Governance Dashboard</text>
+  
+  <!-- KPI Cards -->
+  <rect x="100" y="105" width="140" height="60" rx="6" fill="#0A0F1A" stroke="#2874A6" stroke-width="1"/>
+  <text x="170" y="130" text-anchor="middle" fill="#2874A6" font-family="monospace" font-size="10">TSII</text>
+  <text x="170" y="150" text-anchor="middle" fill="#27AE60" font-family="monospace" font-size="18" font-weight="bold">0.94</text>
+  
+  <rect x="255" y="105" width="140" height="60" rx="6" fill="#0A0F1A" stroke="#2874A6" stroke-width="1"/>
+  <text x="325" y="130" text-anchor="middle" fill="#2874A6" font-family="monospace" font-size="10">NFS (%)</text>
+  <text x="325" y="150" text-anchor="middle" fill="#27AE60" font-family="monospace" font-size="18" font-weight="bold">2.5</text>
+  
+  <rect x="410" y="105" width="140" height="60" rx="6" fill="#0A0F1A" stroke="#A67C42" stroke-width="1"/>
+  <text x="480" y="130" text-anchor="middle" fill="#A67C42" font-family="monospace" font-size="10">Fatigue Damage</text>
+  <text x="480" y="150" text-anchor="middle" fill="#F5A623" font-family="monospace" font-size="18" font-weight="bold">0.35</text>
+  
+  <rect x="565" y="105" width="140" height="60" rx="6" fill="#0A0F1A" stroke="#C0392B" stroke-width="1"/>
+  <text x="635" y="130" text-anchor="middle" fill="#C0392B" font-family="monospace" font-size="10">F_stability</text>
+  <text x="635" y="150" text-anchor="middle" fill="#27AE60" font-family="monospace" font-size="18" font-weight="bold">1.68</text>
+  
+  <!-- Governance Signal -->
+  <rect x="100" y="180" width="600" height="50" rx="6" fill="#0A0F1A" stroke="#27AE60" stroke-width="2"/>
+  <text x="400" y="210" text-anchor="middle" fill="#27AE60" font-family="monospace" font-size="16" font-weight="bold">🟢 STEADY STATE · Normal Operation</text>
+  
+  <!-- Frequency Chart -->
+  <rect x="100" y="245" width="280" height="130" rx="6" fill="#0A0F1A" stroke="#34495E" stroke-width="1"/>
+  <text x="240" y="265" text-anchor="middle" fill="#2874A6" font-family="monospace" font-size="10">Frequency Drift (SSI-COV)</text>
+  <path d="M 120,355 Q 180,350 220,340 T 280,320 T 350,300" stroke="#2874A6" stroke-width="2" fill="none"/>
+  <line x1="120" y1="300" x2="350" y2="300" stroke="#27AE60" stroke-width="1" stroke-dasharray="4,4"/>
+  
+  <!-- Stability Chart -->
+  <rect x="420" y="245" width="280" height="130" rx="6" fill="#0A0F1A" stroke="#34495E" stroke-width="1"/>
+  <text x="560" y="265" text-anchor="middle" fill="#C0392B" font-family="monospace" font-size="10">Overturning Stability</text>
+  <path d="M 440,355 Q 500,340 560,320 T 670,290" stroke="#27AE60" stroke-width="2" fill="none"/>
+  <line x1="440" y1="300" x2="670" y2="300" stroke="#C0392B" stroke-width="1" stroke-dasharray="4,4"/>
+  
+  <text x="400" y="480" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="11">TOWER-CORE · Streamlit Dashboard · Real-time monitoring · TSII ±2.83% accuracy</text>
+</svg>

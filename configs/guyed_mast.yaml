@@ -1,0 +1,54 @@
+# TOWER-CORE Configuration - Guyed Mast
+# Series: TOWER-SAFETY-01
+
+tower:
+  name: "Guyed Mast"
+  type: "guyed"
+  height_m: 120.0
+  cross_section_m: 1.5
+  mass_kg: 35000
+  f0_hz: 0.85
+  E_modulus_GPa: 200
+  yield_strength_MPa: 350
+
+material:
+  steel_grade: "S355"
+  density_kg_m3: 7850
+  corrosion_category: "C3"
+  fatigue_class: "FAT90"
+
+guy_wires:
+  levels: 3
+  wire_diameter_mm: 25
+  pretension_kN: 50
+  attachment_heights_m: [30, 60, 90]
+
+foundation:
+  type: "spread_footing"
+  width_m: 6.0
+  depth_m: 3.0
+  soil_type: "rock"
+  scour_critical_m: 2.0
+
+wind:
+  terrain_category: "B"
+  reference_speed_mps: 35.0
+  gust_factor: 1.85
+  turbulence_intensity: 0.15
+
+sensors:
+  accelerometers: 6
+  strain_gauges: 12
+  tiltmeters: 2
+  guy_tension_sensors: 6
+  sampling_rate_hz: 100
+
+thresholds:
+  tsii_steady: 0.90
+  tsii_warning: 0.75
+  tsii_critical: 0.65
+  f_stab_min: 1.50
+  damage_limit: 0.80
+  nfs_warning: 5.0
+  nfs_critical: 10.0
+  guy_tension_variation_limit: 15.0

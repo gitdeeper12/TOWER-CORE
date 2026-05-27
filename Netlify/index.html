@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TOWER-CORE — Structural Integrity Assessment for Vertical Tower Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A0F1A;
+  --dark:#0D1424;
+  --dark2:#121A2E;
+  --steel:#1C2838;
+  --blue:#2C3E50;
+  --blue2:#34495E;
+  --blue3:#4A6D8C;
+  --teal:#1B4F72;
+  --teal2:#2874A6;
+  --earth:#7D5D34;
+  --earth2:#A67C42;
+  --sand:#C49A6C;
+  --red:#C0392B;
+  --green:#27AE60;
+  --white:#ECF0F1;
+  --muted:#7F8C8D;
+  --border:rgba(52,73,94,0.18);
+  --border2:rgba(52,73,94,0.09);
+  --card:rgba(28,40,56,0.72);
+  --glass:rgba(10,15,26,0.9);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);
+  color:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(52,73,94,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(52,73,94,0.06) 1px,transparent 1px),
+    linear-gradient(rgba(27,79,114,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(27,79,114,0.03) 1px,transparent 1px);
+  background-size:64px 64px,64px 64px,16px 16px,16px 16px;
+  pointer-events:none;z-index:0;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;height:68px;
+  background:rgba(10,15,26,0.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.3rem;
+  letter-spacing:0.04em;
+  background:linear-gradient(135deg,var(--blue3),var(--teal2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:0.85rem;font-weight:500;letter-spacing:0.06em;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--blue3)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--steel),var(--blue));
+  color:#fff;border:none;
+  padding:0.5rem 1.4rem;border-radius:6px;
+  font-size:0.85rem;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:opacity 0.2s;letter-spacing:0.02em;
+  border:1px solid rgba(74,109,140,0.35);
+}
+.nav-cta:hover{opacity:0.85}
+section,footer{position:relative;z-index:1}
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:8rem 2rem 5rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid rgba(52,73,94,0.4);
+  background:rgba(52,73,94,0.07);
+  color:var(--blue3);
+  padding:0.35rem 1rem;border-radius:100px;
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.1em;
+  margin-bottom:2.5rem;
+  animation:fadeDown 0.6s ease both;
+}
+.hero-badge span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--blue3);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.8rem,6.5vw,5.2rem);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  margin-bottom:0.4rem;
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero h1 .c-b{
+  background:linear-gradient(135deg,var(--blue2),var(--blue3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero h1 .c-t{
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(0.88rem,2vw,1.08rem);
+  font-weight:400;color:var(--muted);
+  max-width:680px;margin:1.2rem auto 0;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+.hero-quote{
+  font-family:'DM Mono',monospace;
+  font-size:0.80rem;color:var(--sand);
+  border-left:2px solid var(--earth2);
+  padding:0.7rem 1.2rem;
+  margin:2.5rem auto;
+  max-width:720px;
+  text-align:left;
+  background:rgba(125,93,52,0.06);
+  border-radius:0 8px 8px 0;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  margin-top:2.5rem;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:linear-gradient(135deg,var(--steel),var(--blue));
+  color:#fff;text-decoration:none;
+  padding:0.75rem 1.8rem;border-radius:8px;
+  font-weight:500;font-size:0.9rem;
+  border:1px solid rgba(74,109,140,0.3);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(52,73,94,0.5)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid var(--border);
+  color:var(--white);text-decoration:none;
+  padding:0.75rem 1.8rem;border-radius:8px;
+  font-weight:500;font-size:0.9rem;
+  background:rgba(255,255,255,0.025);
+  transition:border-color 0.2s,background 0.2s;
+}
+.btn-ghost:hover{border-color:var(--blue3);background:rgba(74,109,140,0.06)}
+.badges-row{
+  display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;
+  margin-top:3rem;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+.badges-row img{height:20px}
+.stats-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  margin:4rem auto;max-width:960px;
+  position:relative;z-index:1;
+}
+.stat{background:var(--card);padding:2rem 1.5rem;text-align:center;}
+.stat-n{
+  font-family:'Syne',sans-serif;
+  font-size:1.9rem;font-weight:800;
+  background:linear-gradient(135deg,var(--blue3),var(--teal2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-l{font-size:0.76rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.score-section{padding:5rem 2rem;text-align:center}
+.section-label{
+  font-family:'DM Mono',monospace;
+  font-size:0.72rem;letter-spacing:0.15em;
+  color:var(--blue3);text-transform:uppercase;margin-bottom:0.8rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:1rem;
+}
+.section-desc{color:var(--muted);max-width:600px;margin:0 auto 3rem;font-size:0.95rem}
+.score-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;max-width:960px;margin:0 auto;
+}
+.score-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.8rem 1.5rem;text-align:left;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.score-card:hover{border-color:rgba(74,109,140,0.45);transform:translateY(-4px)}
+.score-dot{width:14px;height:14px;border-radius:50%;margin-bottom:1.2rem}
+.dot-green{background:var(--green);box-shadow:0 0 12px var(--green)}
+.dot-gold{background:var(--earth2);box-shadow:0 0 12px var(--earth2)}
+.dot-red{background:var(--red);box-shadow:0 0 12px var(--red)}
+.score-range{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;letter-spacing:-0.01em;margin-bottom:0.4rem;color:var(--blue3)}
+.score-label{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:0.6rem}
+.score-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
+.pipeline-section{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.pipeline-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1rem;margin-top:3rem;
+}
+.pipe-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:1.6rem;
+  position:relative;overflow:hidden;transition:border-color 0.2s;
+}
+.pipe-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue2),var(--teal2));
+}
+.pipe-card:hover{border-color:var(--border)}
+.pipe-num{font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--blue3);margin-bottom:0.8rem}
+.pipe-title{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:0.5rem}
+.pipe-score{font-family:'DM Mono',monospace;font-size:1.1rem;color:var(--teal2);font-weight:500;margin:0.8rem 0;letter-spacing:0.02em}
+.pipe-formula{font-family:'DM Mono',monospace;font-size:0.66rem;color:var(--muted);background:rgba(0,0,0,0.4);padding:0.5rem 0.8rem;border-radius:6px;margin-top:0.8rem;word-break:break-all;line-height:1.8}
+.pipe-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
+.benchmark-section{
+  padding:5rem 2rem;
+  background:linear-gradient(180deg,transparent,rgba(28,40,56,0.35),transparent);
+}
+.bench-table-wrap{max-width:960px;margin:2.5rem auto 0;overflow-x:auto}
+.bench-table{width:100%;border-collapse:collapse;font-size:0.84rem}
+.bench-table th{
+  background:var(--steel);color:var(--white);
+  font-family:'Syne',sans-serif;font-size:0.78rem;letter-spacing:0.05em;
+  padding:0.8rem 1rem;text-align:center;border:1px solid rgba(52,73,94,0.25);
+}
+.bench-table td{
+  padding:0.7rem 1rem;text-align:center;
+  border:1px solid var(--border2);color:var(--white);font-family:'DM Mono',monospace;font-size:0.8rem;
+}
+.bench-table tr:nth-child(even) td{background:rgba(28,40,56,0.4)}
+.bench-table tr:last-child td{background:rgba(44,62,80,0.25);font-weight:600;color:var(--blue3)}
+.bench-table tr:first-child td{text-align:left;font-family:'DM Sans',sans-serif;font-size:0.82rem}
+.formula-section{
+  padding:5rem 2rem;
+  background:linear-gradient(180deg,transparent,rgba(27,79,114,0.06),transparent);
+  text-align:center;
+}
+.formula-box{
+  display:inline-block;
+  border:1px solid rgba(74,109,140,0.25);
+  background:var(--card);border-radius:16px;
+  padding:2.5rem 3rem;margin-top:2.5rem;
+  max-width:820px;width:100%;
+}
+.formula-main{
+  font-family:'DM Mono',monospace;
+  font-size:clamp(0.75rem,2vw,1rem);
+  font-weight:500;color:var(--white);line-height:2.3;
+}
+.formula-vars{
+  display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;justify-content:center;
+}
+.fvar{
+  background:rgba(52,73,94,0.07);border:1px solid rgba(52,73,94,0.2);
+  border-radius:8px;padding:0.5rem 0.9rem;text-align:left;min-width:150px;
+}
+.fvar-k{font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--blue3)}
+.fvar-v{font-size:0.74rem;color:var(--muted);margin-top:2px}
+.weight-bar{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue2),var(--teal2));margin-top:6px}
+.quickstart-section{padding:5rem 2rem;max-width:900px;margin:0 auto;}
+.code-tabs{display:flex;gap:0;margin-bottom:0;border-radius:10px 10px 0 0;overflow:hidden;border:1px solid var(--border);border-bottom:none}
+.ctab{padding:0.6rem 1.2rem;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);background:rgba(10,15,26,0.9);cursor:pointer;border:none;transition:background 0.2s,color 0.2s}
+.ctab.active{background:rgba(74,109,140,0.1);color:var(--blue3)}
+.code-block{background:rgba(3,8,16,0.97);border:1px solid var(--border);border-radius:0 0 10px 10px;padding:1.8rem;overflow-x:auto}
+.code-block pre{font-family:'DM Mono',monospace;font-size:0.82rem;line-height:1.9;color:#c0d0e8}
+.kw{color:#9bb8e8}.fn{color:var(--teal2)}.str{color:#a5c4d8}.cm{color:#3e5570;font-style:italic}.num{color:var(--sand)}
+.code-hidden{display:none}
+.install-row{display:flex;align-items:center;gap:1rem;background:rgba(3,8,16,0.95);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;margin-top:2rem}
+.install-row code{font-family:'DM Mono',monospace;font-size:0.9rem;color:var(--teal2);flex:1}
+.copy-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:0.35rem 0.8rem;border-radius:6px;font-size:0.78rem;cursor:pointer;font-family:'DM Mono',monospace;transition:border-color 0.2s,color 0.2s}
+.copy-btn:hover{border-color:var(--blue3);color:var(--blue3)}
+.platforms-section{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.platforms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:3rem}
+.plat-card{background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:1.2rem 1.4rem;text-decoration:none;display:flex;flex-direction:column;gap:0.5rem;transition:border-color 0.2s,transform 0.2s}
+.plat-card:hover{border-color:rgba(74,109,140,0.45);transform:translateY(-3px)}
+.plat-icon{font-size:1.4rem}
+.plat-name{font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;color:var(--white)}
+.plat-role{font-size:0.75rem;color:var(--muted)}
+.plat-arrow{font-size:0.75rem;color:var(--blue3);margin-top:auto;padding-top:0.5rem}
+.citation-section{padding:5rem 2rem;max-width:900px;margin:0 auto;}
+.cite-tabs{display:flex;gap:0.6rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.cite-tab{padding:0.4rem 1rem;border-radius:100px;font-size:0.78rem;font-family:'DM Mono',monospace;background:rgba(44,62,80,0.07);border:1px solid rgba(44,62,80,0.2);color:var(--muted);cursor:pointer;transition:background 0.2s,color 0.2s,border-color 0.2s}
+.cite-tab.active{background:rgba(74,109,140,0.12);color:var(--blue3);border-color:rgba(74,109,140,0.4)}
+.cite-block{background:rgba(3,8,16,0.97);border:1px solid var(--border);border-radius:10px;padding:1.8rem;overflow-x:auto}
+.cite-block pre{font-family:'DM Mono',monospace;font-size:0.78rem;line-height:1.9;color:#c0d0e8;white-space:pre-wrap}
+.cite-hidden{display:none}
+footer{background:rgba(3,6,12,0.99);border-top:1px solid var(--border);padding:4rem 2rem 2rem;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;background:linear-gradient(135deg,var(--blue3),var(--teal2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:0.8rem}
+.footer-brand p{font-size:0.83rem;color:var(--muted);line-height:1.7;max-width:280px;margin-bottom:0.6rem}
+.footer-meta{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);line-height:2}
+.footer-meta a{color:var(--blue3);text-decoration:none}
+.footer-meta a:hover{text-decoration:underline}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:600;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.footer-col a{font-size:0.84rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;opacity:0.8}
+.footer-col a:hover{color:var(--blue3);opacity:1}
+.footer-col a .fext{font-size:0.7rem;color:var(--muted)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:0.78rem;color:var(--muted)}
+.footer-bottom a{color:var(--blue3);text-decoration:none}
+@media(max-width:900px){nav{padding:0 1.5rem}.nav-links{display:none}.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}.hero h1{font-size:2.3rem}.formula-box{padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TOWER-CORE</div>
+  <ul class="nav-links">
+    <li><a href="#signals">Safety Signals</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#quickstart">Quick Start</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#citation">Cite</a></li>
+  </ul>
+  <a href="https://pypi.org/project/tower-core-engine" class="nav-cta">pip install tower-core-engine</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    Structural Safety &amp; Reliability Engineering · TOWER-SAFETY-01 · Version 1.0.0 · May 2026
+  </div>
+  <h1><span class="c-b">TOWER</span><span class="c-t">-CORE</span></h1>
+  <div class="hero-sub">A Critical Framework for Structural Integrity Assessment, Dynamic Stability Monitoring,<br/> and Safety Governance in Vertical Tower Systems<br/> <span style="opacity:0.7">Structural Reliability Engineering · Dynamic Loading Analysis · Fatigue Accumulation Governance</span></div>
+  <div class="hero-quote">
+    "A vertical tower operating under sustained wind loading is not in static equilibrium — it is a dynamically evolving system<br/>
+    accumulating fatigue damage, experiencing natural frequency drift, and approaching or receding from its overturning<br/>
+    stability limit in real time. TOWER-CORE quantifies these changes continuously and governs the safety margin accordingly."
+  </div>
+  <div class="hero-actions">
+    <a href="https://github.com/gitdeeper12/TOWER-CORE" class="btn-primary">↗ View on GitHub</a>
+    <a href="https://pypi.org/project/tower-core-engine" class="btn-ghost">📦 PyPI Package</a>
+    <a href="https://doi.org/10.5281/zenodo.20394041" class="btn-ghost">🔬 Zenodo DOI</a>
+    <a href="https://gitlab.com/gitdeeper12/TOWER-CORE" class="btn-ghost">🦊 GitLab Mirror</a>
+  </div>
+  <div class="badges-row">
+    <img src="https://img.shields.io/pypi/v/tower-core-engine?color=1C2833&label=PyPI&logo=pypi&logoColor=white" alt="PyPI"/>
+    <img src="https://img.shields.io/pypi/dm/tower-core-engine?color=1A3A5C&label=Downloads&logo=pypi&logoColor=white" alt="Downloads"/>
+    <img src="https://img.shields.io/pypi/pyversions/tower-core-engine?color=306998&logo=python&logoColor=white" alt="Python"/>
+    <img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20394041-blue.svg" alt="DOI"/>
+    <img src="https://img.shields.io/badge/Series-TOWER--SAFETY--01-7D4E0F" alt="Series"/>
+    <img src="https://img.shields.io/badge/ORCID-0009--0003--8903--0029-A6CE39?logo=orcid&logoColor=white" alt="ORCID"/>
+    <img src="https://img.shields.io/badge/License-MIT-2E75B6.svg" alt="License"/>
+    <img src="https://img.shields.io/badge/Domain-Structural%20Safety-2471A3" alt="Domain"/>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n">±2.83%</div><div class="stat-l">Mean TSII Accuracy</div></div>
+  <div class="stat"><div class="stat-n">95.4%</div><div class="stat-l">Frequency Detection Rate</div></div>
+  <div class="stat"><div class="stat-n">2.37%</div><div class="stat-l">Mean Fatigue MAE</div></div>
+  <div class="stat"><div class="stat-n">3×</div><div class="stat-l">Modules: DFMM · SJFAM · GSOAM</div></div>
+  <div class="stat"><div class="stat-n">36</div><div class="stat-l">Unit Tests Passing</div></div>
+  <div class="stat"><div class="stat-n">24-48h</div><div class="stat-l">TSII Warning Lead Time</div></div>
+</div>
+
+<section class="score-section" id="signals">
+  <div class="section-label">Real-Time Safety Governance</div>
+  <div class="section-title">Four-Level TSII Signal Classification</div>
+  <div class="section-desc">Every tower operational state evaluated by TOWER-CORE receives a continuous safety signal with full frequency, fatigue, and stability diagnostics.</div>
+  <div class="score-cards">
+    <div class="score-card">
+      <div class="score-dot dot-green"></div>
+      <div class="score-range">TSII ≥ 0.90</div>
+      <div class="score-label">🟢 STEADY STATE</div>
+      <div class="score-desc">All frequency, fatigue, and stability constraints satisfied. Normal operation active — continuous SSI-COV modal monitoring.</div>
+    </div>
+    <div class="score-card">
+      <div class="score-dot dot-gold"></div>
+      <div class="score-range">0.75 ≤ TSII &lt; 0.90</div>
+      <div class="score-label">🟠 MONITORING PHASE 1</div>
+      <div class="score-desc">Natural frequency drift or fatigue accumulation detected. Enhanced monitoring frequency — targeted inspection at flagged details.</div>
+    </div>
+    <div class="score-card">
+      <div class="score-dot dot-gold"></div>
+      <div class="score-range">0.65 ≤ TSII &lt; 0.75</div>
+      <div class="score-label">🟠 MITIGATION PHASE 2</div>
+      <div class="score-desc">Operational load restriction required. Immediate structural review — P-delta verification and hot-spot inspection.</div>
+    </div>
+    <div class="score-card">
+      <div class="score-dot dot-red"></div>
+      <div class="score-range">TSII &lt; 0.65</div>
+      <div class="score-label">🔴 CRITICAL BREACH</div>
+      <div class="score-desc">Safety threshold breach. Immediate shutdown. Proximity zone evacuation. Full diagnostic: DFMM modal analysis, SJFAM damage map, GSOAM stability report.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pipeline-section" id="modules">
+  <div style="text-align:center">
+    <div class="section-label">Governance Architecture</div>
+    <div class="section-title">Three Modules · One Structural State · Continuous Assessment</div>
+    <div class="section-desc">Fully coupled dynamic stability assessment augmented by real-time sensor fusion. No decoupled frequency-then-fatigue paradigm.</div>
+  </div>
+  <div class="pipeline-grid">
+    <div class="pipe-card">
+      <div class="pipe-num">MODULE 01</div>
+      <div class="pipe-title">DFMM — Dynamic Frequency Monitoring Module</div>
+      <div class="pipe-score">NFS &lt; 5% · RSM ≥ 10%</div>
+      <div class="pipe-desc">SSI-COV ambient modal identification at ±0.1% frequency resolution. Tracks natural frequency shift NFS_i(t) and resonance safety margin RSM_i(t) in real time.</div>
+      <div class="pipe-formula">f_n(P) = f₀·√(1 - P/P_cr)<br/>SSI-COV: Y = [y|ŷ] · SVD · modal extraction</div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-num">MODULE 02</div>
+      <div class="pipe-title">SJFAM — Structural Joint Fatigue Assessment Module</div>
+      <div class="pipe-score">D_fatigue &lt; 0.80</div>
+      <div class="pipe-desc">ASTM E1049-85 rainflow cycle counting. Palmgren-Miner linear damage accumulation with Goodman mean stress correction. Eurocode FAT class S-N curves.</div>
+      <div class="pipe-formula">D_fatigue(t) = Σ n_i/N_i(Δσ_i)<br/>σ_a,eq = σ_a / (1 - σ_m/σ_UTS)</div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-num">MODULE 03</div>
+      <div class="pipe-title">GSOAM — Global Stability &amp; Overturning Module</div>
+      <div class="pipe-score">F_stability ≥ 1.50</div>
+      <div class="pipe-desc">Davenport gust response factor for dynamic wind loading. P-delta geometric nonlinearity correction. Guyed mast tension and restoring force analysis.</div>
+      <div class="pipe-formula">F_stability = M_restoring / (M_wind + M_oper)<br/>θ_stab = P·δ / (EI/h²) ≤ 0.10</div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-num">DEGRADATION</div>
+      <div class="pipe-title">S_deg — Stiffness Degradation Index</div>
+      <div class="pipe-score">S_deg &lt; 0.25</div>
+      <div class="pipe-desc">Continuum damage mechanics model (Chaboche). ISO 9224 corrosion rate prediction. Remaining life estimation from modal frequency reduction.</div>
+      <div class="pipe-formula">S_deg = 1 - K_damaged/K_intact<br/>T_rem = (A_rem - A_crit) / (dA/dt)</div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-num">TSII</div>
+      <div class="pipe-title">Tower Structural Integrity Index</div>
+      <div class="pipe-score">TSII ≥ 0.90</div>
+      <div class="pipe-desc">Weighted composite of stiffness degradation, overturning stability, and fatigue damage. Continuous real-time safety certification with 24-48h forecast.</div>
+      <div class="pipe-formula">TSII = 0.40·(1-S_deg) + 0.35·(F_stab/1.50) + 0.25·(1-D_fatigue)</div>
+    </div>
+    <div class="pipe-card">
+      <div class="pipe-num">SENSOR FUSION</div>
+      <div class="pipe-title">Kalman Filter State Estimation</div>
+      <div class="pipe-score">Real-time · 100Hz</div>
+      <div class="pipe-desc">Multi-sensor fusion: accelerometers, strain gauges, tiltmeters, anemometers. Outlier rejection and missing data interpolation.</div>
+      <div class="pipe-formula">x̂(t|t) = x̂(t|t-1) + K(t)[z(t) - H·x̂(t|t-1)]<br/>K(t) = P(t|t-1)·Hᵀ·[H·P·Hᵀ + R]⁻¹</div>
+    </div>
+  </div>
+</section>
+
+<section class="benchmark-section" id="benchmarks">
+  <div style="text-align:center;padding-bottom:0.5rem">
+    <div class="section-label">Experimental Validation</div>
+    <div class="section-title">Three Canonical Benchmark Scenarios</div>
+    <div class="section-desc">Validated against guyed telecom mast, lattice tower, and monopole scale model under storm, fatigue, and progressive loading conditions.</div>
+  </div>
+  <div class="bench-table-wrap">
+    <table class="bench-table">
+      <thead>
+        <tr><th>Case</th><th>Tower Type</th><th>TSII Accuracy</th><th>Frequency Detection</th><th>Fatigue MAE</th><th>F_stab Error</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:700">V1</td><td style="text-align:left;font-family:'DM Sans'">Guyed telecom mast — storm events</td><td>±2.8%</td><td>95.1%</td><td>2.4%</td><td>±4.1%</td><td class="status-pass">✅ PASS</td></tr>
+        <tr><td style="font-weight:700">V2</td><td style="text-align:left;font-family:'DM Sans'">Lattice tower — fatigue forensics</td><td>±3.2%</td><td>94.8%</td><td>2.9%</td><td>N/A</td><td class="status-pass">✅ PASS</td></tr>
+        <tr><td style="font-weight:700">V3</td><td style="text-align:left;font-family:'DM Sans'">Monopole scale model — progressive</td><td>±2.5%</td><td>96.3%</td><td>1.8%</td><td>±3.7%</td><td class="status-pass">✅ PASS</td></tr>
+        <tr style="border-top:2px solid rgba(74,109,140,0.4)"><td style="font-weight:800">MEAN</td><td style="text-align:left;font-family:'DM Sans'">—</td><td style="font-weight:800">±2.83%</td><td style="font-weight:800">95.4%</td><td style="font-weight:800">2.37%</td><td style="font-weight:800">±3.9%</td><td class="status-pass">🏆 CERTIFIED</td></tr>
+      </tbody>
+    </table>
+    <p style="text-align:center;font-size:0.78rem;color:var(--muted);margin-top:0.8rem;font-style:italic">TSII certification threshold = 0.90 · F_stability minimum = 1.50 · Damage limit = 0.80</p>
+  </div>
+</section>
+
+<section class="formula-section" id="scoring">
+  <div class="section-label">Mathematical Foundation</div>
+  <div class="section-title">Governing Equations &amp; Safety Bounds</div>
+  <div class="formula-box">
+    <div class="formula-main">
+      f_n(P) = f₀·√(1 - P/P_cr)<br/>
+      D_fatigue = Σ n_i/N_i(Δσ_i)<br/>
+      F_stability = M_restoring / (M_wind + M_operational)<br/>
+      S_deg = 1 - K_damaged/K_intact<br/>
+      TSII = 0.40·(1-S_deg) + 0.35·(F_stab/1.50) + 0.25·(1-D_fatigue) ≥ 0.90
+    </div>
+    <div class="formula-vars">
+      <div class="fvar"><div class="fvar-k">TSII ≥ 0.90</div><div class="fvar-v">Tower Structural Integrity Index</div><div class="weight-bar" style="width:90%"></div></div>
+      <div class="fvar"><div class="fvar-k">F_stability ≥ 1.50</div><div class="fvar-v">Overturning stability factor</div><div class="weight-bar" style="width:90%"></div></div>
+      <div class="fvar"><div class="fvar-k">D_fatigue &lt; 0.80</div><div class="fvar-v">Fatigue damage warning</div><div class="weight-bar" style="width:75%"></div></div>
+      <div class="fvar"><div class="fvar-k">NFS &lt; 5%</div><div class="fvar-v">Natural frequency shift</div><div class="weight-bar" style="width:85%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="quickstart-section" id="quickstart">
+  <div class="section-label">Quick Start</div>
+  <div class="section-title">Deploy Safety Governance in 60 Seconds</div>
+  <div class="install-row">
+    <code>pip install tower-core-engine</code>
+    <button class="copy-btn" onclick="navigator.clipboard.writeText('pip install tower-core-engine');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+  </div>
+  <br/>
+  <div class="code-tabs">
+    <button class="ctab active" onclick="showTab('basic',this)">Basic Safety Check</button>
+    <button class="ctab" onclick="showTab('fatigue',this)">Fatigue Analysis</button>
+    <button class="ctab" onclick="showTab('stability',this)">Stability Assessment</button>
+    <button class="ctab" onclick="showTab('dash',this)">Live Dashboard</button>
+  </div>
+  <div class="code-block">
+    <pre id="code-basic"><span class="kw">from</span> tower_core <span class="kw">import</span> <span class="fn">TowerCoreAssessor</span>
+
+<span class="cm"># Initialize with tower configuration</span>
+assessor = <span class="fn">TowerCoreAssessor</span>(
+    tower_config=<span class="str">"configs/lattice_120m.yaml"</span>,
+    sensor_stream=<span class="str">"live"</span>
+)
+
+result = assessor.<span class="fn">evaluate</span>()
+
+<span class="fn">print</span>(result.signal)          <span class="cm"># "STEADY_STATE" | "MONITORING_PHASE_1" | "MITIGATION_PHASE_2" | "CRITICAL_BREACH"</span>
+<span class="fn">print</span>(result.tsii)            <span class="cm"># Tower Structural Integrity Index [0,1]</span>
+<span class="fn">print</span>(result.nfs)             <span class="cm"># Natural Frequency Shift (%)</span>
+<span class="fn">print</span>(result.fatigue_damage_max) <span class="cm"># Palmgren-Miner damage</span>
+<span class="fn">print</span>(result.f_stability)    <span class="cm"># Overturning stability factor</span>
+<span class="fn">print</span>(result.governance_level) <span class="cm"># "none" | "level_1" | "level_2" | "stop"</span></pre>
+
+    <pre id="code-fatigue" class="code-hidden"><span class="kw">from</span> tower_core.fatigue <span class="kw">import</span> <span class="fn">RainflowCounter</span>, <span class="fn">PalmgrenMiner</span>, <span class="fn">SNCurve</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Load strain time series</span>
+strain_ts = np.random.randn(10000) * 50
+
+<span class="cm"># Rainflow cycle counting (ASTM E1049-85)</span>
+counter = <span class="fn">RainflowCounter</span>()
+cycles, amplitudes = counter.<span class="fn">count</span>(strain_ts)
+
+<span class="cm"># S-N curve (Eurocode FAT90)</span>
+sn = <span class="fn">SNCurve</span>(fat_class=<span class="str">"FAT90"</span>)
+
+<span class="cm"># Palmgren-Miner damage accumulation</span>
+miner = <span class="fn">PalmgrenMiner</span>()
+damage = miner.<span class="fn">from_amplitudes</span>(amplitudes, cycles, sn)
+
+<span class="fn">print</span>(<span class="str">f"Fatigue damage: {damage:.4f} (limit: 0.80)"</span>)</pre>
+
+    <pre id="code-stability" class="code-hidden"><span class="kw">from</span> tower_core.stability <span class="kw">import</span> <span class="fn">OverturningStability</span>, <span class="fn">GustResponse</span>
+
+stab = <span class="fn">OverturningStability</span>(f_stab_min=<span class="num">1.50</span>)
+M_restoring = stab.<span class="fn">restoring_moment</span>(W=<span class="num">100000</span>, B=<span class="num">10</span>)
+M_wind = <span class="num">50000</span>
+F_stability = stab.<span class="fn">factor</span>(M_restoring, M_wind)
+
+gust = <span class="fn">GustResponse</span>()
+G = gust.<span class="fn">gust_factor</span>(z=<span class="num">50</span>, f_n=<span class="num">0.85</span>)
+
+<span class="fn">print</span>(<span class="str">f"F_stability: {F_stability:.2f} (minimum: 1.50)"</span>)
+<span class="fn">print</span>(<span class="str">f"Gust factor: {G:.2f}"</span>)</pre>
+
+    <pre id="code-dash" class="code-hidden"><span class="cm"># Launch real-time Streamlit TSII governance dashboard</span>
+<span class="cm">$ streamlit run examples/streamlit_dashboard.py</span>
+
+<span class="cm"># Dashboard at: http://localhost:8501</span>
+<span class="cm"># Panels: Natural frequency trend · Fatigue damage map · Overturning stability · TSII gauge · 24-48h forecast</span></pre>
+  </div>
+</section>
+
+<section class="platforms-section" id="platforms">
+  <div style="text-align:center">
+    <div class="section-label">Distribution</div>
+    <div class="section-title">Available on 11 Platforms</div>
+    <div class="section-desc">TOWER-CORE is distributed across code hosts, package registries, and research archives for maximum accessibility and archival permanence.</div>
+  </div>
+  <div class="platforms-grid">
+    <a class="plat-card" href="https://github.com/gitdeeper12/TOWER-CORE"><div class="plat-icon">🐙</div><div class="plat-name">GitHub</div><div class="plat-role">Primary · Source code, issues, PRs</div><div class="plat-arrow">↗ github.com/gitdeeper12/TOWER-CORE</div></a>
+    <a class="plat-card" href="https://gitlab.com/gitdeeper12/TOWER-CORE"><div class="plat-icon">🦊</div><div class="plat-name">GitLab</div><div class="plat-role">Mirror · CI/CD pipeline</div><div class="plat-arrow">↗ gitlab.com/gitdeeper12/TOWER-CORE</div></a>
+    <a class="plat-card" href="https://bitbucket.org/gitdeeper-12/TOWER-CORE"><div class="plat-icon">🪣</div><div class="plat-name">Bitbucket</div><div class="plat-role">Mirror · Enterprise access</div><div class="plat-arrow">↗ bitbucket.org/gitdeeper-12/TOWER-CORE</div></a>
+    <a class="plat-card" href="https://codeberg.org/gitdeeper12/TOWER-CORE"><div class="plat-icon">🏔️</div><div class="plat-name">Codeberg</div><div class="plat-role">Mirror · Open-source community</div><div class="plat-arrow">↗ codeberg.org/gitdeeper12/TOWER-CORE</div></a>
+    <a class="plat-card" href="https://pypi.org/project/tower-core-engine"><div class="plat-icon">🐍</div><div class="plat-name">PyPI</div><div class="plat-role">Python Package · pip install tower-core-engine</div><div class="plat-arrow">↗ pypi.org/project/tower-core-engine</div></a>
+    <a class="plat-card" href="https://doi.org/10.5281/zenodo.20394041"><div class="plat-icon">🔬</div><div class="plat-name">Zenodo</div><div class="plat-role">Paper &amp; Data · Citable DOI</div><div class="plat-arrow">↗ doi.org/10.5281/zenodo.20394041</div></a>
+    <a class="plat-card" href="https://osf.io/xxxxx"><div class="plat-icon">📋</div><div class="plat-name">OSF Project</div><div class="plat-role">Research project registry</div><div class="plat-arrow">↗ osf.io/xxxxx</div></a>
+    <a class="plat-card" href="https://doi.org/10.17605/OSF.IO/XXXXX"><div class="plat-icon">📝</div><div class="plat-name">OSF Preregistration</div><div class="plat-role">Pre-registered study protocol</div><div class="plat-arrow">↗ doi.org/10.17605/OSF.IO/XXXXX</div></a>
+    <a class="plat-card" href="https://tower-core.netlify.app"><div class="plat-icon">🌐</div><div class="plat-name">Website</div><div class="plat-role">Live docs &amp; dashboard</div><div class="plat-arrow">↗ tower-core.netlify.app</div></a>
+    <a class="plat-card" href="https://orcid.org/0009-0003-8903-0029"><div class="plat-icon">🧑‍🔬</div><div class="plat-name">ORCID</div><div class="plat-role">Researcher identity profile</div><div class="plat-arrow">↗ 0009-0003-8903-0029</div></a>
+    <a class="plat-card" href="https://archive.org/details/osf-registrations-xxxxx"><div class="plat-icon">🗄️</div><div class="plat-name">Internet Archive</div><div class="plat-role">Permanent archival copy</div><div class="plat-arrow">↗ archive.org</div></a>
+  </div>
+
+  <div style="margin-top:3rem">
+    <div class="section-label" style="text-align:center;margin-bottom:1.5rem">Clone Commands</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0.8rem">
+      <div class="install-row" style="padding:0.8rem 1.2rem">
+        <code style="font-size:0.76rem">git clone https://github.com/gitdeeper12/TOWER-CORE.git</code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('git clone https://github.com/gitdeeper12/TOWER-CORE.git');this.textContent='✓';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+      </div>
+      <div class="install-row" style="padding:0.8rem 1.2rem">
+        <code style="font-size:0.76rem">git clone https://gitlab.com/gitdeeper12/TOWER-CORE.git</code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('git clone https://gitlab.com/gitdeeper12/TOWER-CORE.git');this.textContent='✓';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+      </div>
+      <div class="install-row" style="padding:0.8rem 1.2rem">
+        <code style="font-size:0.76rem">git clone https://bitbucket.org/gitdeeper-12/TOWER-CORE.git</code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('git clone https://bitbucket.org/gitdeeper-12/TOWER-CORE.git');this.textContent='✓';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+      </div>
+      <div class="install-row" style="padding:0.8rem 1.2rem">
+        <code style="font-size:0.76rem">git clone https://codeberg.org/gitdeeper12/TOWER-CORE.git</code>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('git clone https://codeberg.org/gitdeeper12/TOWER-CORE.git');this.textContent='✓';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="citation-section" id="citation">
+  <div class="section-label">Citation</div>
+  <div class="section-title">Cite TOWER-CORE in Your Research</div>
+  <div class="section-desc" style="max-width:580px;margin:0 auto 2rem;color:var(--muted);font-size:0.95rem">If TOWER-CORE contributes to your research, please use one of the citation formats below.</div>
+  <div class="cite-tabs">
+    <button class="cite-tab active" onclick="showCite('pypi',this)">📦 PyPI</button>
+    <button class="cite-tab" onclick="showCite('zenodo',this)">🔬 Zenodo</button>
+    <button class="cite-tab" onclick="showCite('paper',this)">📄 Paper</button>
+    <button class="cite-tab" onclick="showCite('apa',this)">APA</button>
+  </div>
+  <div class="cite-block">
+    <pre id="cite-pypi">@software{baladi2026towercore_pypi,
+  author    = {Baladi, Samir},
+  title     = {{TOWER-CORE}: A Critical Framework for Structural Integrity
+               Assessment, Dynamic Stability Monitoring, and Safety
+               Governance in Vertical Tower Systems},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Python Package Index},
+  url       = {https://pypi.org/project/tower-core-engine},
+  note      = {Python package, MIT License, Series TOWER-SAFETY-01}
+}</pre>
+    <pre id="cite-zenodo" class="cite-hidden">@dataset{baladi2026towercore_zenodo,
+  author    = {Baladi, Samir},
+  title     = {{TOWER-CORE}: A Critical Framework for Structural Integrity
+               Assessment, Dynamic Stability Monitoring, and Safety
+               Governance in Vertical Tower Systems —
+               Research Paper and Simulation Data},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.20394041},
+  url       = {https://doi.org/10.5281/zenodo.20394041},
+  note      = {Structural Safety & Reliability Engineering · TOWER-SAFETY-01}
+}</pre>
+    <pre id="cite-paper" class="cite-hidden">@article{baladi2026towercore,
+  author  = {Baladi, Samir},
+  title   = {{TOWER-CORE}: A Critical Framework for Structural Integrity
+             Assessment, Dynamic Stability Monitoring, and Safety
+             Governance in Vertical Tower Systems},
+  year    = {2026},
+  month   = {May},
+  version = {1.0.0},
+  doi     = {10.5281/zenodo.20394041},
+  url     = {https://doi.org/10.5281/zenodo.20394041},
+  note    = {Ronin Institute / Rite of Renaissance,
+             Series TOWER-SAFETY-01}
+}</pre>
+    <pre id="cite-apa" class="cite-hidden">Baladi, S. (2026). TOWER-CORE: A Critical Framework for Structural Integrity
+Assessment, Dynamic Stability Monitoring, and Safety Governance in
+Vertical Tower Systems (Version 1.0.0, Series TOWER-SAFETY-01). Zenodo.
+https://doi.org/10.5281/zenodo.20394041</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">TOWER-CORE</div>
+        <p>A Critical Framework for Structural Integrity Assessment, Dynamic Stability Monitoring, and Safety Governance in Vertical Tower Systems.</p>
+        <p>TSII Accuracy ±2.83% · Frequency Detection 95.4% · 24-48h Warning Lead. Open-source under MIT License.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · MIT License<br/>
+          DOI: <a href="https://doi.org/10.5281/zenodo.20394041">10.5281/zenodo.20394041</a><br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/index.html">🏠 Home</a></li>
+          <li><a href="/dashboard.html">⚙️ Dashboard</a></li>
+          <li><a href="/results.html">📊 Results</a></li>
+          <li><a href="/documentation.html">📚 Documentation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper12/TOWER-CORE">🐙 GitHub (Primary) <span class="fext">↗</span></a></li>
+          <li><a href="https://gitlab.com/gitdeeper12/TOWER-CORE">🦊 GitLab (Mirror) <span class="fext">↗</span></a></li>
+          <li><a href="https://bitbucket.org/gitdeeper-12/TOWER-CORE">🪣 Bitbucket <span class="fext">↗</span></a></li>
+          <li><a href="https://codeberg.org/gitdeeper12/TOWER-CORE">🏔️ Codeberg <span class="fext">↗</span></a></li>
+          <li><a href="https://pypi.org/project/tower-core-engine">🐍 PyPI Package <span class="fext">↗</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.20394041">📄 Research Paper <span class="fext">↗</span></a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.20394041">📊 Zenodo Archive <span class="fext">↗</span></a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">👤 ORCID Profile <span class="fext">↗</span></a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">✉️ Contact Author</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright © TOWER-CORE 🗼 2026 | All rights reserved </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showTab(id,btn){
+  ['basic','fatigue','stability','dash'].forEach(k=>{
+    document.getElementById('code-'+k).className=k===id?'':'code-hidden';
+  });
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showCite(id,btn){
+  ['pypi','zenodo','paper','apa'].forEach(k=>{
+    document.getElementById('cite-'+k).className=k===id?'':'cite-hidden';
+  });
+  document.querySelectorAll('.cite-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

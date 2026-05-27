@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tower-core-engine"
+version = "1.0.0"
+description = "TOWER-CORE: A Critical Framework for Structural Integrity Assessment, Dynamic Stability Monitoring, and Safety Governance in Vertical Tower Systems"
+authors = [{name = "Samir Baladi", email = "gitdeeper@gmail.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Engineering",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Civil Engineering",
+]
+
+dependencies = [
+    "numpy>=1.21.0",
+    "scipy>=1.7.0",
+    "streamlit>=1.28.0",
+    "plotly>=5.17.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-cov>=4.0.0", "black>=22.0.0", "isort>=5.12.0"]
+
+[project.urls]
+"Homepage" = "https://tower-core.netlify.app"
+"Dashboard" = "https://tower-core.netlify.app/dashboard"
+"Documentation" = "https://tower-core.netlify.app/documentation"
+"Repository" = "https://github.com/gitdeeper12/TOWER-CORE"
+"GitLab" = "https://gitlab.com/gitdeeper12/TOWER-CORE"
+"PyPI" = "https://pypi.org/project/tower-core-engine"
+"DOI" = "https://doi.org/10.5281/zenodo.20394041"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tower_core*"]

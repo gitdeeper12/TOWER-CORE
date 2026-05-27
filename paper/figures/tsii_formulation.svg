@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#0A0F1A"/>
+  <text x="400" y="50" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="20" font-weight="bold">TSII Formulation</text>
+  <text x="400" y="90" text-anchor="middle" fill="#ECF0F1" font-family="monospace" font-size="14">TSII = 0.40·(1-S_deg) + 0.35·(F_stab/1.50) + 0.25·(1-D_fatigue)</text>
+  <line x1="100" y1="120" x2="700" y2="120" stroke="#34495E" stroke-width="1"/>
+  
+  <text x="100" y="160" fill="#2874A6" font-family="monospace" font-size="14" font-weight="bold">S_deg (40%)</text>
+  <text x="100" y="185" fill="#7F8C8D" font-family="monospace" font-size="11">Stiffness Degradation Index</text>
+  <text x="100" y="205" fill="#7F8C8D" font-family="monospace" font-size="11">S_deg = 1 - K_damaged/K_intact</text>
+  
+  <text x="400" y="160" fill="#A67C42" font-family="monospace" font-size="14" font-weight="bold">F_stability (35%)</text>
+  <text x="400" y="185" fill="#7F8C8D" font-family="monospace" font-size="11">Overturning Stability Factor</text>
+  <text x="400" y="205" fill="#7F8C8D" font-family="monospace" font-size="11">F_stability = M_restoring / M_destab ≥ 1.50</text>
+  
+  <text x="700" y="160" text-anchor="end" fill="#C0392B" font-family="monospace" font-size="14" font-weight="bold">D_fatigue (25%)</text>
+  <text x="700" y="185" text-anchor="end" fill="#7F8C8D" font-family="monospace" font-size="11">Fatigue Damage</text>
+  <text x="700" y="205" text-anchor="end" fill="#7F8C8D" font-family="monospace" font-size="11">D_fatigue = Σ n_i/N_i &lt; 0.80</text>
+  
+  <line x1="100" y1="230" x2="700" y2="230" stroke="#34495E" stroke-width="1"/>
+  
+  <rect x="250" y="260" width="300" height="40" rx="8" fill="#1C2838" stroke="#4A6D8C" stroke-width="2"/>
+  <text x="400" y="285" text-anchor="middle" fill="#27AE60" font-family="monospace" font-size="14" font-weight="bold">TSII ≥ 0.90 → 🟢 STEADY STATE</text>
+  
+  <rect x="250" y="310" width="300" height="40" rx="8" fill="#1C2838" stroke="#A67C42" stroke-width="2"/>
+  <text x="400" y="335" text-anchor="middle" fill="#F5A623" font-family="monospace" font-size="14">0.75 ≤ TSII &lt; 0.90 → 🟠 MONITORING</text>
+  
+  <rect x="250" y="360" width="300" height="40" rx="8" fill="#1C2838" stroke="#C0392B" stroke-width="2"/>
+  <text x="400" y="385" text-anchor="middle" fill="#E74C3C" font-family="monospace" font-size="14">TSII &lt; 0.65 → 🔴 CRITICAL BREACH</text>
+  
+  <text x="400" y="440" text-anchor="middle" fill="#4A6D8C" font-family="monospace" font-size="12">TOWER-CORE v1.0.0 · TOWER-SAFETY-01</text>
+</svg>

@@ -1,0 +1,31 @@
+TOWER-CORE
+A Critical Framework for Structural Integrity Assessment, Dynamic Stability Monitoring, and Safety Governance in Vertical Tower Systems
+
+Copyright (c) 2026 Samir Baladi
+Ronin Institute / Rite of Renaissance
+
+This product includes software developed by:
+- Samir Baladi (https://github.com/gitdeeper12)
+
+Third-party acknowledgments:
+
+- NumPy: Copyright (c) 2005-2024, NumPy Developers
+- SciPy: Copyright (c) 2001-2002, Enthought, Inc. et al.
+- Streamlit: Copyright (c) 2018-2024, Streamlit Inc.
+- Plotly: Copyright (c) 2012-2024, Plotly Inc.
+
+Theoretical foundations based on works by:
+- Davenport, A.G. (gust response factor)
+- Palmgren, A. & Miner, M.A. (fatigue accumulation)
+- Eurocode 3 (S-N curves, FAT classes)
+- IIW (hot-spot stress method)
+
+Domain classification: Structural Safety & Reliability Engineering
+Series: TOWER-SAFETY-01
+
+For complete license terms, see LICENSE file.
+For citation information, see CITATION.cff.
+
+Project DOI: 10.5281/zenodo.20394041
+Website: https://tower-core.netlify.app
+Repository: https://github.com/gitdeeper12/TOWER-CORE

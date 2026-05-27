@@ -1,0 +1,48 @@
+# TOWER-CORE Default Configuration
+# Series: TOWER-SAFETY-01
+
+tower:
+  name: "Default Tower"
+  type: "lattice"
+  height_m: 100.0
+  base_width_m: 10.0
+  top_width_m: 2.0
+  mass_kg: 40000
+  f0_hz: 0.90
+  E_modulus_GPa: 200
+  yield_strength_MPa: 350
+
+material:
+  steel_grade: "S355"
+  density_kg_m3: 7850
+  corrosion_category: "C2"
+  fatigue_class: "FAT90"
+
+foundation:
+  type: "pile_group"
+  pile_count: 4
+  pile_diameter_m: 1.0
+  pile_length_m: 20.0
+  soil_type: "sand"
+  scour_critical_m: 3.5
+
+wind:
+  terrain_category: "B"
+  reference_speed_mps: 30.0
+  gust_factor: 1.80
+  turbulence_intensity: 0.14
+
+sensors:
+  accelerometers: 6
+  strain_gauges: 12
+  tiltmeters: 2
+  sampling_rate_hz: 100
+
+thresholds:
+  tsii_steady: 0.90
+  tsii_warning: 0.75
+  tsii_critical: 0.65
+  f_stab_min: 1.50
+  damage_limit: 0.80
+  nfs_warning: 5.0
+  nfs_critical: 10.0
